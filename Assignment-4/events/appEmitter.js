@@ -1,0 +1,1 @@
+const EventEmitter=require('events'); const e=new EventEmitter(); ['user:signup','user:login','note:created','note:updated','note:deleted','chat:message'].forEach(name=>e.on(name,data=>console.log('[event]',name,data))); module.exports=e;

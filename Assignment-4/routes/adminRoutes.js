@@ -1,0 +1,1 @@
+const r=require('express').Router(),User=require('../models/User'),{verifyToken,authorizeRoles}=require('../middleware/authMiddleware');r.get('/users',verifyToken,authorizeRoles('admin'),async(q,s)=>s.json(await User.find().select('-password')));module.exports=r;

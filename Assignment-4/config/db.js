@@ -1,0 +1,1 @@
+const mongoose=require('mongoose'); module.exports=async function connectDB(){try{const c=await mongoose.connect(process.env.MONGO_URI||'mongodb://127.0.0.1:27017/secure_connect');console.log('MongoDB connected:',c.connection.host)}catch(e){console.error(e.message);process.exit(1)}};
