@@ -1,0 +1,1 @@
+const r=require('express').Router(),{auth}=require('../middleware/auth'),N=require('../models/Notification');r.get('/',auth,async(q,s)=>s.json(await N.find({user:q.user.id}).sort({createdAt:-1}).limit(50)));module.exports=r;

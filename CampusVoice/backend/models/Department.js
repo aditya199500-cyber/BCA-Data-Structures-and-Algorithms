@@ -1,0 +1,1 @@
+const m=require('mongoose');module.exports=m.model('Department',new m.Schema({name:{type:String,required:true},category:{type:String,unique:true,required:true},officer:{type:m.Schema.Types.ObjectId,ref:'User',required:true}},{timestamps:true}));

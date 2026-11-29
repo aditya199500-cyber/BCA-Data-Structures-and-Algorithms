@@ -1,0 +1,1 @@
+const m=require('mongoose');module.exports=m.model('Notification',new m.Schema({user:{type:m.Schema.Types.ObjectId,ref:'User',required:true},grievance:{type:m.Schema.Types.ObjectId,ref:'Grievance',required:true},message:String,read:{type:Boolean,default:false}},{timestamps:true}));

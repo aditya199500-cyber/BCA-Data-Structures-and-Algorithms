@@ -1,0 +1,10 @@
+require('dotenv').config();
+const http=require('http'),express=require('express'),cors=require('cors'),mongoose=require('mongoose');
+const {Server}=require('socket.io');
+const auth=require('./routes/auth'),grievances=require('./routes/grievances'),reports=require('./routes/reports'),notifications=require('./routes/notifications'),{socketAuth}=require('./middleware/auth');
+const app=express(),server=http.createServer(app),io=new Server(server,{cors:{origin:process.env.CLIENT_URL||'http://localhost:5173'}});
+app.set('io',io);app.use(cors({origin:process.env.CLIENT_URL||'http://localhost:5173'}));app.use(express.json());
+app.get('/',(q,s)=>s.json({message:'CampusVoice API is running'}));
+app.use('/api/auth',auth);app.use('/api/grievances',grievances);app.use('/api/reports',reports);app.use('/api/notifications',notifications);
+io.use(socketAuth);io.on('connection',s=>s.join('user:'+s.user.id));
+mongoose.connect(process.env.MONGO_URI||'mongodb://127.0.0.1:27017/campusvoice').then(()=>server.listen(process.env.PORT||5000,()=>console.log('CampusVoice running'))).catch(e=>{console.error(e);process.exit(1)});
